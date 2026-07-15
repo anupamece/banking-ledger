@@ -30,7 +30,7 @@ const createTransaction=async(req,res)=>{
         return res.status(400).json({message:"Amount must be a valid positive number"})
     }
 
-    const fromUserAccount=await Account.findOne({_id:fromAccount});
+    const fromUserAccount=await Account.findOne({_id:fromAccount,user:req.user._id});
     const toUserAccount=await Account.findOne({_id:toAccount});
 
     if(!fromUserAccount || !toUserAccount){
@@ -148,7 +148,7 @@ const initialFundsTransaction= async(req,res)=>{
     if(!toUserAccount){
         return res.status(400).json({message:"To account not found"})
     }
-
+    //finding the account of the user who is sending the initial funds, if it does not exist, create it
     const fromUserAccount= await Account.findOneAndUpdate(
         {user:req.user._id},
         {$setOnInsert:{user:req.user._id}},
@@ -206,8 +206,8 @@ const initialFundsTransaction= async(req,res)=>{
 
 const fetchBalance= async (req,res)=>{
     const {accountId}=req.body;
-    console.log("accountId:",accountId);
-    const userAccount= await Account.findById(accountId);
+
+    const userAccount= await Account.findOne({_id:accountId,user:req.user._id});
     if(!userAccount){
         return res.status(404).json({
             message:"Account not found"

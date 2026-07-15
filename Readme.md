@@ -51,7 +51,7 @@ banking/
     |-- controllers/
     |   |-- accountController.js
     |   |-- authController.js
-    |   `-- trnsactionController.js
+    |   `-- transactionController.js
     |-- middleware/
     |   `-- authMiddleware.js
     |-- models/
@@ -434,7 +434,7 @@ Banking Ledger API | Node.js, Express.js, MongoDB, JWT
 - Add transaction history endpoint
 - Add account ownership checks for stronger authorization
 - Add Swagger/OpenAPI documentation
-- Rename `trnsactionController.js` to `transactionController.js`
+- Rename `trnsactionController.js` to `transactionController.js` (Completed)
 
 ## Author
 

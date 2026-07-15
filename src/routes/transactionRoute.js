@@ -1,7 +1,7 @@
 const express=require('express');
 const {authMiddleware,authSystemUser}=require('../middleware/authMiddleware');
 const transactionRouter=express.Router();
-const {createTransaction,initialFundsTransaction,fetchBalance}=require('../controllers/trnsactionController');
+const {createTransaction,initialFundsTransaction,fetchBalance}=require('../controllers/transactionController');
 
 //creating new transaction
 
